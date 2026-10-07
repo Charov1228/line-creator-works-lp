@@ -16,7 +16,7 @@ export type TermsSection = {
 export const termsPreamble =
   "本利用規約（以下「本規約」といいます。）には、株式会社LINE CAST SUPPORT（以下「当社」といいます。）の提供する本サービス（第2条に定義）のご利用にあたり、利用者の皆様に遵守していただかなければならない事項及び当社と利用者の皆様との間の権利義務関係が定められております。本サービスをご利用になる方は、本規約に同意する前に、必ず全文お読み下さいますようお願い致します。";
 
-export const termsEnactedNote = "【●年●月●日制定】";
+export const termsEnactedNote = "【2026年10月7日制定】";
 
 export const termsSections: readonly TermsSection[] = [
   {
