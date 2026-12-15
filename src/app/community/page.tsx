@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import {
-  Briefcase,
-  Clapperboard,
+  BookOpen,
+  IdCard,
   MessageCircle,
   PlayCircle,
   ShieldAlert,
+  Users,
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
-const featureIcons = [Briefcase, PlayCircle, Clapperboard, MessageCircle];
+const featureIcons = [PlayCircle, BookOpen, MessageCircle, IdCard, Users];
 
 export default function CommunityPage() {
   return (
@@ -46,6 +47,9 @@ export default function CommunityPage() {
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/70 md:text-lg">
               {communityPage.tagline}
             </p>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/55 md:text-base">
+              {communityPage.description}
+            </p>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/50 md:text-base">
               月額 {communityPage.price.monthlyExcludingTax} ／{" "}
               {communityPage.price.monthlyIncludingTax}
@@ -60,16 +64,15 @@ export default function CommunityPage() {
           <AnimatedSection>
             <SectionHeader
               label="About"
-              title="コミュニティについて"
+              title={communityPage.about.title}
               description={
                 <>
-                  Line Creator Worksコミュニティは、
-                  <br />
-                  Line Creator Worksを受講した方のうち、
-                  <br />
-                  当社の基準を満たした方へ招待する
-                  <br />
-                  月額制オンラインコミュニティです。
+                  {communityPage.about.leadLines.map((line) => (
+                    <span key={line}>
+                      {line}
+                      <br />
+                    </span>
+                  ))}
                 </>
               }
             />
@@ -77,14 +80,14 @@ export default function CommunityPage() {
 
           <AnimatedSection>
             <div className="mx-auto max-w-3xl space-y-4 rounded-3xl border border-white/10 bg-black/40 p-6 md:p-8">
-              <p className="text-sm leading-relaxed text-white/75 md:text-base">
-                受講修了者全員が自動で加入するものではありません。
-                <br />
-                当社の基準を満たした方に、コミュニティへの招待をご案内します。
-              </p>
-              <p className="text-sm leading-relaxed text-white/75 md:text-base">
-                動画編集案件に関する情報の紹介・共有、会員限定コンテンツの視聴、動画編集に関する情報共有、会員同士の交流を目的とした場を提供します。
-              </p>
+              {communityPage.about.paragraphs.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="text-sm leading-relaxed text-white/75 md:text-base"
+                >
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </AnimatedSection>
         </SectionWrapper>
@@ -94,7 +97,7 @@ export default function CommunityPage() {
           <AnimatedSection>
             <SectionHeader
               label="What We Offer"
-              title="コミュニティで提供する内容"
+              title="会員になるとできること"
               description="本コミュニティで提供する主な内容は次のとおりです。"
             />
           </AnimatedSection>
@@ -135,7 +138,7 @@ export default function CommunityPage() {
           <AnimatedSection>
             <SectionHeader
               label="Pricing"
-              title="料金"
+              title="月額会費"
               description="月額制の継続課金サービスです。"
             />
           </AnimatedSection>
@@ -148,7 +151,7 @@ export default function CommunityPage() {
               <p className="mt-4 text-4xl font-bold text-white md:text-5xl">
                 10,000
                 <span className="ml-2 text-lg font-semibold text-white/70 md:text-xl">
-                  円（税別）
+                  円（税抜）
                 </span>
               </p>
               <p className="mt-3 text-base text-white/70">
@@ -157,7 +160,7 @@ export default function CommunityPage() {
               <p className="mt-6 text-sm leading-relaxed text-white/55">
                 {communityPage.price.billingNote}
                 <br />
-                解約手続きを行うまで、毎月自動更新されます。
+                {communityPage.price.detailNote}
               </p>
             </div>
           </AnimatedSection>

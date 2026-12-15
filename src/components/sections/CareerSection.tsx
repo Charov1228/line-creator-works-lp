@@ -15,7 +15,7 @@ const careerFlowSteps = [
   "無料個別面談",
   "スクール受講",
   "卒業",
-  "基準を満たした方への招待",
+  "Line Creator Works＋（任意）",
   "スキルに応じた案件紹介",
 ] as const;
 
